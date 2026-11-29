@@ -28,6 +28,7 @@
   margin-left: -80px;
   padding-right: 120px;
   position: relative;
+  will-change: transform;
 }
 .work-box {
   padding: 80px;
@@ -36,26 +37,14 @@
   width: 600px;
   box-sizing: border-box;
   border-right: 1px solid #363636;
+  border-top: 1px solid #363636;
+  border-bottom: 1px solid #363636;
   flex-shrink: 0;
   gap: 50px;
   justify-content: start;
 }
 .work-flex .work-box:nth-child(even) {
   flex-direction: column-reverse;
-}
-.work-flex::before,
-.work-flex::after {
-  content: "";
-  width: calc(50000vw);
-  height: 1px;
-  background-color: #363636;
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-}
-.work-flex::after {
-  top: 100%;
 }
 .work-title {
   justify-content: space-between;

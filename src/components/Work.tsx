@@ -3,6 +3,7 @@ import WorkImage from "./WorkImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useRef } from "react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -46,48 +47,62 @@ const workData = [
 ];
 
 const Work = () => {
-  useGSAP(() => {
-    let translateX: number = 0;
+  const workSection = useRef<HTMLDivElement>(null);
 
-    function setTranslateX() {
-      const box = document.getElementsByClassName("work-box");
-      const rectLeft = document
-        .querySelector(".work-container")!
-        .getBoundingClientRect().left;
-      const rect = box[0].getBoundingClientRect();
-      const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-      let padding: number =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2;
-      translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
+  useGSAP(() => {
+    const section = workSection.current;
+    if (!section) return;
+
+    function getTranslateX() {
+      const currentSection = workSection.current;
+      if (!currentSection) return 0;
+
+      const boxes = currentSection.getElementsByClassName("work-box");
+      const container = currentSection.querySelector(".work-container");
+      const firstBox = boxes[0];
+      const parent = firstBox?.parentElement;
+
+      if (!container || !firstBox || !parent) return 0;
+
+      const rectLeft = container.getBoundingClientRect().left;
+      const parentWidth = parent.getBoundingClientRect().width;
+      const padding =
+        Number.parseFloat(window.getComputedStyle(firstBox).padding) / 2;
+
+      return Math.max(
+        0,
+        firstBox.getBoundingClientRect().width * boxes.length -
+          (rectLeft + parentWidth) +
+          padding
+      );
     }
 
-    setTranslateX();
-
-    let timeline = gsap.timeline({
+    const timeline = gsap.timeline({
       scrollTrigger: {
-        trigger: ".work-section",
+        trigger: section,
         start: "top top",
-        end: `+=${translateX}`, // Use actual scroll width
+        end: () => `+=${getTranslateX()}`,
         scrub: true,
         pin: true,
         id: "work",
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       },
     });
 
-    timeline.to(".work-flex", {
-      x: -translateX,
+    timeline.to(section.querySelector(".work-flex"), {
+      x: () => -getTranslateX(),
       ease: "none",
     });
 
-    // Clean up (optional, good practice)
     return () => {
       timeline.kill();
       ScrollTrigger.getById("work")?.kill();
     };
-  }, []);
+  }, { scope: workSection });
 
   return (
-    <div className="work-section" id="work">
+    <div className="work-section" id="work" ref={workSection}>
       <div className="work-container section-container">
         <h2>
           My <span>Work</span>

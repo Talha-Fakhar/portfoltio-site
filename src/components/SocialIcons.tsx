@@ -82,7 +82,7 @@ const SocialIcons = () => {
       </div>
       <a
         className="resume-button"
-        href="/talha-cv-20261028.pdf"
+        href="/talha-cv.pdf"
         download="Talha-Fakhar-Resume.pdf"
       >
         <HoverLinks text="RESUME" />
