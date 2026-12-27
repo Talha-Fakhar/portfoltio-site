@@ -44,6 +44,12 @@ const workData = [
     tools: "ROR, Node.js, Express, Middleware Design, npm, Background jobs, React, PostgreSQL, REST APIs, Auth0, GCP Cloud Run, GCP Compute Engine, Docker, CI/CD",
     image: "/images/my-money-matters.png",
   },
+  {
+    name: "Bug Tracking System",
+    category: "Personal Project · Issue Tracking",
+    tools: "Ruby on Rails, Devise, CanCanCan, Role-based permissions, CarrierWave, SQLite, Bootstrap, Minitest",
+    image: "/images/bug-tracking-system.png",
+  },
 ];
 
 const Work = () => {
