@@ -13,7 +13,7 @@ const experience = [
     company: "Visnext Software Solutions",
     period: "2024 – 2025",
     description:
-      "Jul 2024–Oct 2025. Co-developed My Money Matters across Rails and the MERN stack; built a reusable Node.js audit-log package; integrated Auth0 authentication and authorization; deployed containerized services to GCP Cloud Run and Compute Engine; delivered responsive React interfaces from Figma; and contributed to Agile sprints, cross-functional collaboration, and code reviews.",
+      "Jul 2024–Sep 2025. Co-developed My Money Matters across Rails and the MERN stack; built a reusable Node.js audit-log package; integrated Auth0 authentication and authorization; deployed containerized services to GCP Cloud Run and Compute Engine; delivered responsive React interfaces from Figma; and contributed to Agile sprints, cross-functional collaboration, and code reviews.",
   },
 ];
 
