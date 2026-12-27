@@ -46,7 +46,7 @@ const Navbar = () => {
           TF
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:talhafakhar506@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
